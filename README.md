@@ -71,3 +71,24 @@ rounded corners, so the HUD is centred at the top.
 Host state JSON exposes `phase` (`title`/`playing`/`game_over`/`paused`), `tick`,
 pointer fields, `score`, `hi_score`, `speed`, `rover_alt`, `on_ground`, `ducking`,
 `night` and `state_hash` for replay automation.
+
+## Store release
+
+`mosaico-ideas.json` describes the Mosaico Ideas listing (category Games).
+`tools/gen_store.py` regenerates `store/icon.png`, `preview.png` and the
+prebuilt bilingual device presentations in `store/device/`. To release, build the
+bundle, then package and validate:
+
+```sh
+python mosaico.py project package --project projects/rover_run --output dist/rover_run-X.Y.Z.zip
+python mosaico.py project validate dist/rover_run-X.Y.Z.zip --json
+```
+
+Bump the version in both `CMakeLists.txt` (`project(... VERSION ...)`) and
+`CONFIG_APP_PROJECT_VER` in `sdkconfig.defaults`, and add a `CHANGELOG.md` entry.
+
+## License
+
+Copyright 2026 Madhavan Kulukkallur. Licensed under the [Apache License 2.0](LICENSE).
+The store presentation text is rendered from Noto Sans SC glyph subsets
+(SIL Open Font License 1.1, see `store/OFL-NotoSansSC.txt`).
